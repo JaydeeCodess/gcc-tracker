@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCC Admin & Compliance Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="dashboard.js"></script>
+</head>
+  <body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                HRMS Pro
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-screen="dashboard">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="employee.html" class="nav-link" data-screen="employees">
+                            <i class="fas fa-users"></i>
+                            Employees
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-screen="reports">
+                            <i class="fas fa-calendar-check"></i>
+                            Reports
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-screen="compliance">
+                            <i class="fas fa-shield-alt"></i>
+                            Compliance Tracker
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-screen="documents">
+                            <i class="fas fa-folder"></i>
+                            Documents
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-screen="leave">
+                            <i class="fas fa-chart-bar"></i>
+                            leave Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-screen="settings">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search employees, documents...">
+                </div>
+                <div class="header-actions">
+                    <div class="date-selector">
+                        <i class="fas fa-calendar"></i>
+                        <span>Jan 11, 2026</span>
+                    </div>
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">SA</div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 500;">Sarah Ahmed</div>
+                            <div style="font-size: 12px; color: #64748b;">HR Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Screen -->
+            <div class="content screen active" id="dashboard">
+                <h1 class="page-title">Dashboard</h1>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-label">Total Employees</div>
+                            <div class="kpi-icon" style="background: #dbeafe; color: #2563eb;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value">248</div>
+                        <div class="kpi-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-label">Active Employees</div>
+                            <div class="kpi-icon" style="background: #d1fae5; color: #059669;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value">232</div>
+                        <div class="kpi-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5% increase</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-label">Employees on Leave</div>
+                            <div class="kpi-icon" style="background: #fef3c7; color: #d97706;">
+                                <i class="fas fa-calendar-times"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value">16</div>
+                        <div class="kpi-trend" style="color: #64748b;">
+                            <span>Currently away</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-label">Documents Expiring Soon</div>
+                            <div class="kpi-icon" style="background: #fed7aa; color: #ea580c;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value">23</div>
+                        <div class="kpi-trend" style="color: #ea580c;">
+                            <i class="fas fa-clock"></i>
+                            <span>Next 30 days</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-label">Irregular Employees</div>
+                            <div class="kpi-icon" style="background: #fee2e2; color: #dc2626;">
+                                <i class="fas fa-user-times"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value">8</div>
+                        <div class="kpi-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>Expired documents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Section -->
+                <div class="alert-section">
+                    <div class="alert-card alert-danger">
+                        <div class="alert-icon" style="background: #fee2e2; color: #dc2626;">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-title">8 employees have expired compliance documents</div>
+                            <div class="alert-description">Immediate action required to update visa, ID, or insurance documents</div>
+                        </div>
+                        <button class="btn btn-primary">View Details</button>
+                    </div>
+
+                    <div class="alert-card alert-warning">
+                        <div class="alert-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-title">15 documents expiring in next 7 days</div>
+                            <div class="alert-description">Review and renew documents to maintain compliance</div>
+                        </div>
+                        <button class="btn btn-primary">Review</button>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <div class="chart-title">Compliance Status</div>
+                        <div class="chart-content">
+                            <div class="pie-chart"></div>
+                        </div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #10b981;"></div>
+                                <span>Valid (180)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f59e0b;"></div>
+                                <span>Expiring Soon (45)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ef4444;"></div>
+                                <span>Expired (23)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Work Type Distribution</div>
+                        <div class="chart-content">
+                            <div class="pie-chart work-type-chart"></div>
+                        </div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #5b7be9;"></div>
+                                <span>On-site (150)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #8b5cf6;"></div>
+                                <span>Hybrid (68)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #10b981;"></div>
+                                <span>Remote (30)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Upcoming Expiries</div>
+                        <div style="padding: 20px 0;">
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 14px;">Next 7 days</span>
+                                    <span style="font-weight: 600;">15</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%; background: #ef4444;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 14px;">Next 15 days</span>
+                                    <span style="font-weight: 600;">23</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%; background: #f59e0b;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 14px;">Next 30 days</span>
+                                    <span style="font-weight: 600;">45</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%; background: #3b82f6;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employees Screen -->
+            <div class="content screen" id="employees">
+                <h1 class="page-title">Employees</h1>
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Employee Directory</div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Compliance Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="avatar" style="width: 32px; height: 32px; font-size: 12px;">MK</div>
+                                        <span>Mohammed Khalid</span>
+                                    </div>
+                                </td>
+                                <td>Senior Developer</td>
+                                <td>Engineering</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><span class="status-badge status-valid">Valid</span></td>
+                                <td><button class="btn" style="background: #f1f5f9;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="avatar" style="width: 32px; height: 32px; font-size: 12px;">FA</div>
+                                        <span>Fatima Al-Rashid</span>
+                                    </div>
+                                </td>
+                                <td>HR Specialist</td>
+                                <td>Human Resources</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><span class="status-badge status-expiring">Expiring Soon</span></td>
+                                <td><button class="btn" style="background: #f1f5f9;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="avatar" style="width: 32px; height: 32px; font-size: 12px;">AS</div>
+                                        <span>Ahmed Sultan</span>
+                                    </div>
+                                </td>
+                                <td>Marketing Manager</td>
+                                <td>Marketing</td>
+                                <td><span class="status-badge status-leave">On Leave</span></td>
+                                <td><span class="status-badge status-valid">Valid</span></td>
+                                <td><button class="btn" style="background: #f1f5f9;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="avatar" style="width: 32px; height: 32px; font-size: 12px;">LH</div>
+                                        <span>Layla Hassan</span>
+                                    </div>
+                                </td>
+                                <td>Accountant</td>
+                                <td>Finance</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><span class="status-badge status-expired">Expired</span></td>
+                                <td><button class="btn" style="background: #f1f5f9;">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Leave Management Screen -->
+            <div class="content screen" id="leave">
+                <h1 class="page-title">Leave
+                      <script src="dashbaord.js"></script>

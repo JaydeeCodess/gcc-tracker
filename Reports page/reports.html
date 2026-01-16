@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - HRMS Pro</title>
+    <link rel="stylesheet" href="reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                HRMS Pro
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Compliance Tracker</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents</span>
+                    </a>
+                     <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Leave Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search reports...">
+                </div>
+                <div class="header-actions">
+                    <div class="date-selector">
+                        <i class="far fa-calendar"></i>
+                        <span>Jan 17, 2026</span>
+                    </div>
+                    <button class="icon-btn">
+                        <i class="far fa-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">SA</div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600; color: #1e293b;">Sarah Ahmed</div>
+                            <div style="font-size: 12px; color: #64748b;">HR Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Reports</h1>
+                    <p class="page-subtitle">Generate and manage your organizational reports</p>
+                </div>
+
+                <!-- Report Filters -->
+                <div class="report-filters">
+                    <h3 class="filter-header">
+                        <i class="fas fa-filter"></i>
+                        Generate Custom Report
+                    </h3>
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label>Report Type</label>
+                            <select id="reportType" class="filter-select">
+                                <option>Employee Summary</option>
+                                <option>Attendance Report</option>
+                                <option>Leave Report</option>
+                                <option>Compliance Report</option>
+                                <option>Department Report</option>
+                                <option>Payroll Report</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Department</label>
+                            <select id="department" class="filter-select">
+                                <option>All Departments</option>
+                                <option>Engineering</option>
+                                <option>Human Resources</option>
+                                <option>Marketing</option>
+                                <option>Finance</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Start Date</label>
+                            <input type="date" id="startDate" class="filter-input" value="2026-01-01">
+                        </div>
+                        <div class="filter-group">
+                            <label>End Date</label>
+                            <input type="date" id="endDate" class="filter-input" value="2026-01-17">
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            <i class="fas fa-file-invoice"></i>
+                            Generate Report
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetFilters()">
+                            <i class="fas fa-redo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Reports Section -->
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    Quick Reports
+                </h2>
+                <div class="reports-grid">
+                    <!-- Employee Summary Card -->
+                    <div class="report-card" onclick="viewReport('employee')">
+                        <div class="report-header">
+                            <div class="report-icon icon-blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Employee Summary</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Comprehensive overview of all employees, departments, and roles</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: 2 days ago
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('employee')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Report Card -->
+                    <div class="report-card" onclick="viewReport('attendance')">
+                        <div class="report-header">
+                            <div class="report-icon icon-green">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Attendance Report</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Track employee attendance, leaves, and working hours</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: 1 day ago
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('attendance')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compliance Status Card -->
+                    <div class="report-card" onclick="viewReport('compliance')">
+                        <div class="report-header">
+                            <div class="report-icon icon-orange">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Compliance Status</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Review document compliance and expiring certifications</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: Today
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('compliance')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Leave Analysis Card -->
+                    <div class="report-card" onclick="viewReport('leave')">
+                        <div class="report-header">
+                            <div class="report-icon icon-purple">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Leave Analysis</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Analyze leave patterns and balance across the organization</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: 3 days ago
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('leave')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Department Metrics Card -->
+                    <div class="report-card" onclick="viewReport('department')">
+                        <div class="report-header">
+                            <div class="report-icon icon-red">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Department Metrics</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Department-wise performance and headcount analysis</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: 5 days ago
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('department')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payroll Summary Card -->
+                    <div class="report-card" onclick="viewReport('payroll')">
+                        <div class="report-header">
+                            <div class="report-icon icon-yellow">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="report-info">
+                                <h3 class="report-title">Payroll Summary</h3>
+                            </div>
+                        </div>
+                        <p class="report-description">Monthly payroll breakdown and compensation analysis</p>
+                        <div class="report-footer">
+                            <span class="report-meta">
+                                <i class="far fa-clock"></i> Last updated: 1 week ago
+                            </span>
+                            <button class="btn-download" onclick="event.stopPropagation(); downloadReport('payroll')">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Reports Section -->
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i>
+                    Recently Generated Reports
+                </h2>
+                <div class="recent-reports">
+                    <div class="table-header">
+                        <h3 class="table-title">Report History</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-filter"></i>
+                                Filter
+                            </button>
+                        </div>
+                    </div>
+                    <ul class="report-list">
+                        <li class="report-list-item">
+                            <div class="report-item-info">
+                                <h4 class="report-item-title">Employee Summary Report - Q4 2025</h4>
+                                <div class="report-item-meta">
+                                    <span><i class="far fa-calendar"></i> Generated on Jan 15, 2026</span>
+                                    <span><i class="far fa-file-pdf"></i> PDF</span>
+                                    <span><i class="fas fa-database"></i> 2.4 MB</span>
+                                    <span class="status-badge status-generated"><i class="fas fa-check-circle"></i> Generated</span>
+                                </div>
+                            </div>
+                            <div class="report-item-actions">
+                                <button class="btn-view" onclick="viewReport('q4-summary')">
+                                    <i class="far fa-eye"></i>
+                                    View
+                                </button>
+                                <button class="btn-export" onclick="downloadReport('q4-summary')">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </li>
+
+                        <li class="report-list-item">
+                            <div class="report-item-info">
+                                <h4 class="report-item-title">Compliance Status - January 2026</h4>
+                                <div class="report-item-meta">
+                                    <span><i class="far fa-calendar"></i> Generated on Jan 12, 2026</span>
+                                    <span><i class="far fa-file-excel"></i> Excel</span>
+                                    <span><i class="fas fa-database"></i> 1.8 MB</span>
+                                    <span class="status-badge status-generated"><i class="fas fa-check-circle"></i> Generated</span>
+                                </div>
+                            </div>
+                            <div class="report-item-actions">
+                                <button class="btn-view" onclick="viewReport('compliance-jan')">
+                                    <i class="far fa-eye"></i>
+                                    View
+                                </button>
+                                <button class="btn-export" onclick="downloadReport('compliance-jan')">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </li>
+
+                        <li class="report-list-item">
+                            <div class="report-item-info">
+                                <h4 class="report-item-title">Attendance Report - December 2025</h4>
+                                <div class="report-item-meta">
+                                    <span><i class="far fa-calendar"></i> Generated on Jan 5, 2026</span>
+                                    <span><i class="far fa-file-pdf"></i> PDF</span>
+                                    <span><i class="fas fa-database"></i> 3.1 MB</span>
+                                    <span class="status-badge status-generated"><i class="fas fa-check-circle"></i> Generated</span>
+                                </div>
+                            </div>
+                            <div class="report-item-actions">
+                                <button class="btn-view" onclick="viewReport('attendance-dec')">
+                                    <i class="far fa-eye"></i>
+                                    View
+                                </button>
+                                <button class="btn-export" onclick="downloadReport('attendance-dec')">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </li>
+
+                        <li class="report-list-item">
+                            <div class="report-item-info">
+                                <h4 class="report-item-title">Department Metrics - 2025 Annual</h4>
+                                <div class="report-item-meta">
+                                    <span><i class="far fa-calendar"></i> Generated on Jan 3, 2026</span>
+                                    <span><i class="far fa-file-pdf"></i> PDF</span>
+                                    <span><i class="fas fa-database"></i> 4.2 MB</span>
+                                    <span class="status-badge status-generated"><i class="fas fa-check-circle"></i> Generated</span>
+                                </div>
+                            </div>
+                            <div class="report-item-actions">
+                                <button class="btn-view" onclick="viewReport('dept-annual')">
+                                    <i class="far fa-eye"></i>
+                                    View
+                                </button>
+                                <button class="btn-export" onclick="downloadReport('dept-annual')">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </li>
+
+                        <li class="report-list-item">
+                            <div class="report-item-info">
+                                <h4 class="report-item-title">Leave Analysis - H2 2025</h4>
+                                <div class="report-item-meta">
+                                    <span><i class="far fa-calendar"></i> Generated on Dec 28, 2025</span>
+                                    <span><i class="far fa-file-excel"></i> Excel</span>
+                                    <span><i class="fas fa-database"></i> 1.5 MB</span>
+                                    <span class="status-badge status-generated"><i class="fas fa-check-circle"></i> Generated</span>
+                                </div>
+                            </div>
+                            <div class="report-item-actions">
+                                <button class="btn-view" onclick="viewReport('leave-h2')">
+                                    <i class="far fa-eye"></i>
+                                    View
+                                </button>
+                                <button class="btn-export" onclick="downloadReport('leave-h2')">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+</html>

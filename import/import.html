@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Import - HRMS Pro</title>
+    <link rel="stylesheet" href="import.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                HRMS Pro
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Compliance Tracker</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-file-import"></i>
+                        <span>Data Import</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search imports...">
+                </div>
+                <div class="header-actions">
+                    <div class="date-selector">
+                        <i class="far fa-calendar"></i>
+                        <span>Jan 17, 2026</span>
+                    </div>
+                    <button class="icon-btn">
+                        <i class="far fa-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">SA</div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600; color: #1e293b;">Sarah Ahmed</div>
+                            <div style="font-size: 12px; color: #64748b;">HR Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Data Import</h1>
+                    <p class="page-subtitle">Import your existing data from Excel or CSV files</p>
+                </div>
+
+                <!-- Info Alert -->
+                <div class="info-alert">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Import Guidelines:</strong>
+                        Download our templates to ensure proper formatting. Maximum file size: 10 MB per upload.
+                    </div>
+                </div>
+
+                <!-- Import Cards Grid -->
+                <h2 class="section-title">
+                    <i class="fas fa-upload"></i>
+                    Import Data
+                </h2>
+                <div class="import-grid">
+                    <!-- Employee Data Card -->
+                    <div class="import-card">
+                        <div class="import-header">
+                            <div class="import-icon icon-blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="import-info">
+                                <h3 class="import-title">Employee Data</h3>
+                                <p class="import-description">Import employee information and records</p>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="employeeUpload" onclick="document.getElementById('employeeFile').click()">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <p class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop
+                            </p>
+                            <p class="upload-hint">Excel (.xlsx, .xls) or CSV files</p>
+                        </div>
+                        <input type="file" id="employeeFile" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(event, 'employee')">
+                        <button class="btn-template" onclick="downloadTemplate('employee')">
+                            <i class="fas fa-download"></i>
+                            Download Template
+                        </button>
+                    </div>
+
+                    <!-- Attendance Records Card -->
+                    <div class="import-card">
+                        <div class="import-header">
+                            <div class="import-icon icon-green">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="import-info">
+                                <h3 class="import-title">Attendance Records</h3>
+                                <p class="import-description">Import historical attendance data</p>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="attendanceUpload" onclick="document.getElementById('attendanceFile').click()">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <p class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop
+                            </p>
+                            <p class="upload-hint">Excel (.xlsx, .xls) or CSV files</p>
+                        </div>
+                        <input type="file" id="attendanceFile" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(event, 'attendance')">
+                        <button class="btn-template" onclick="downloadTemplate('attendance')">
+                            <i class="fas fa-download"></i>
+                            Download Template
+                        </button>
+                    </div>
+
+                    <!-- Leave Records Card -->
+                    <div class="import-card">
+                        <div class="import-header">
+                            <div class="import-icon icon-purple">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                            <div class="import-info">
+                                <h3 class="import-title">Leave Records</h3>
+                                <p class="import-description">Import leave balances and history</p>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="leaveUpload" onclick="document.getElementById('leaveFile').click()">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <p class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop
+                            </p>
+                            <p class="upload-hint">Excel (.xlsx, .xls) or CSV files</p>
+                        </div>
+                        <input type="file" id="leaveFile" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(event, 'leave')">
+                        <button class="btn-template" onclick="downloadTemplate('leave')">
+                            <i class="fas fa-download"></i>
+                            Download Template
+                        </button>
+                    </div>
+
+                    <!-- Compliance Documents Card -->
+                    <div class="import-card">
+                        <div class="import-header">
+                            <div class="import-icon icon-orange">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="import-info">
+                                <h3 class="import-title">Compliance Documents</h3>
+                                <p class="import-description">Import document records and certifications</p>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="complianceUpload" onclick="document.getElementById('complianceFile').click()">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <p class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop
+                            </p>
+                            <p class="upload-hint">Excel (.xlsx, .xls) or CSV files</p>
+                        </div>
+                        <input type="file" id="complianceFile" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(event, 'compliance')">
+                        <button class="btn-template" onclick="downloadTemplate('compliance')">
+                            <i class="fas fa-download"></i>
+                            Download Template
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Import Guidelines -->
+                <div class="guidelines-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-book"></i>
+                        Import Guidelines
+                    </h3>
+                    <div class="guidelines-grid">
+                        <div class="guideline-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Use Templates</strong>
+                                <p>Download and use our pre-formatted templates</p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>Date Format</strong>
+                                <p>Use YYYY-MM-DD format (e.g., 2026-01-17)</p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-key"></i>
+                            <div>
+                                <strong>Unique IDs</strong>
+                                <p>Employee IDs must be unique for each employee</p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-asterisk"></i>
+                            <div>
+                                <strong>Required Fields</strong>
+                                <p>Fields marked with asterisk (*) are mandatory</p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-file-alt"></i>
+                            <div>
+                                <strong>File Size</strong>
+                                <p>Maximum 10 MB per file upload</p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <strong>Large Datasets</strong>
+                                <p>Split files with 1000+ records into multiple uploads</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import History -->
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i>
+                    Recent Imports
+                </h2>
+                <div class="import-history">
+                    <div class="table-header">
+                        <h3 class="table-title">Import History</h3>
+                    </div>
+                    <ul class="history-list">
+                        <li class="history-item">
+                            <div class="history-info">
+                                <div class="history-icon icon-blue">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4 class="history-title">Employee Data Import - 248 records</h4>
+                                    <div class="history-meta">
+                                        <span><i class="far fa-calendar"></i> Jan 15, 2026 at 2:30 PM</span>
+                                        <span><i class="far fa-file-excel"></i> employees_jan2026.xlsx</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="status-badge status-success">
+                                <i class="fas fa-check-circle"></i> Success
+                            </span>
+                        </li>
+
+                        <li class="history-item">
+                            <div class="history-info">
+                                <div class="history-icon icon-green">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="history-title">Attendance Records - December 2025</h4>
+                                    <div class="history-meta">
+                                        <span><i class="far fa-calendar"></i> Jan 12, 2026 at 10:15 AM</span>
+                                        <span><i class="far fa-file"></i> attendance_dec2025.csv</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="status-badge status-success">
+                                <i class="fas fa-check-circle"></i> Success
+                            </span>
+                        </li>
+
+                        <li class="history-item">
+                            <div class="history-info">
+                                <div class="history-icon icon-orange">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="history-title">Compliance Documents - 180 records</h4>
+                                    <div class="history-meta">
+                                        <span><i class="far fa-calendar"></i> Jan 10, 2026 at 3:45 PM</span>
+                                        <span><i class="far fa-file-excel"></i> compliance_data.xlsx</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="status-badge status-error">
+                                <i class="fas fa-exclamation-circle"></i> Failed - 15 errors
+                            </span>
+                        </li>
+
+                        <li class="history-item">
+                            <div class="history-info">
+                                <div class="history-icon icon-purple">
+                                    <i class="fas fa-umbrella-beach"></i>
+                                </div>
+                                <div>
+                                    <h4 class="history-title">Leave Balances - All Employees</h4>
+                                    <div class="history-meta">
+                                        <span><i class="far fa-calendar"></i> Jan 8, 2026 at 11:20 AM</span>
+                                        <span><i class="far fa-file-excel"></i> leave_balances_2026.xlsx</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="status-badge status-success">
+                                <i class="fas fa-check-circle"></i> Success
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-import"></i> Import Data</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="file-preview">
+                    <i class="fas fa-file-excel file-preview-icon"></i>
+                    <div>
+                        <div class="file-name" id="fileName">employee_data.xlsx</div>
+                        <div class="file-size" id="fileSize">2.4 MB • 248 rows detected</div>
+                    </div>
+                </div>
+                
+                <div class="mapping-section">
+                    <h4><i class="fas fa-columns"></i> Column Mapping</h4>
+                    <p class="mapping-hint">Columns auto-detected from template</p>
+                    <div class="mapping-list">
+                        <div class="mapping-row">
+                            <span class="mapping-label">Employee ID</span>
+                            <span class="mapping-status"><i class="fas fa-check"></i> Mapped</span>
+                        </div>
+                        <div class="mapping-row">
+                            <span class="mapping-label">Full Name</span>
+                            <span class="mapping-status"><i class="fas fa-check"></i> Mapped</span>
+                        </div>
+                        <div class="mapping-row">
+                            <span class="mapping-label">Department</span>
+                            <span class="mapping-status"><i class="fas fa-check"></i> Mapped</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="startImport()">
+                        <i class="fas fa-upload"></i>
+                        Import <span id="recordCount">248</span> Records
+                    </button>
+                </div>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Importing... 0%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="import.js"></script>
+</body>
+</html>
